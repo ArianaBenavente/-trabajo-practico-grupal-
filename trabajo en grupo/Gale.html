@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EcoSnack Perú – Portafolio & Galería</title>
+  <style>
+    :root {
+      --verde-oscuro: #27500A;
+      --verde-medio: #3B6D11;
+      --verde-claro: #EAF3DE;
+      --verde-menta: #E1F5EE;
+      --crema: #FAFAF5;
+      --texto: #1a1a1a;
+      --texto-suave: #5a6a4a;
+      --borde: #C0DD97;
+      --amber: #FAEEDA;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: var(--crema);
+      color: var(--texto);
+    }
+
+    /* ── PORTAFOLIO ── */
+    #portafolio {
+      padding: 80px 5% 60px;
+      background: var(--crema);
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .section-header .etiqueta {
+      display: inline-block;
+      background: var(--verde-claro);
+      color: var(--verde-oscuro);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 20px;
+      margin-bottom: 14px;
+    }
+
+    .section-header h2 {
+      font-size: 40px;
+      color: var(--verde-oscuro);
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+
+    .section-header p {
+      font-size: 16px;
+      color: var(--texto-suave);
+      max-width: 480px;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .portfolio-card {
+      background: #fff;
+      border: 1px solid var(--borde);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+
+    .portfolio-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 32px rgba(63, 120, 17, 0.12);
+    }
+
+    .card-visual {
+      height: 160px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 56px;
+    }
+
+    .card-body {
+      padding: 18px 20px 22px;
+    }
+
+    .card-tag {
+      display: inline-block;
+      background: var(--verde-claro);
+      color: var(--verde-oscuro);
+      font-size: 11px;
+      font-weight: 500;
+      padding: 3px 10px;
+      border-radius: 20px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .card-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--verde-oscuro);
+      margin-bottom: 6px;
+      line-height: 1.3;
+    }
+
+    .card-desc {
+      font-size: 13.5px;
+      color: var(--texto-suave);
+      line-height: 1.6;
+    }
+
+    /* ── GALERÍA ── */
+    #galeria {
+      padding: 80px 5% 60px;
+      background: #fff;
+    }
+
+    .filter-bar {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 36px;
+    }
+
+    .filter-btn {
+      background: transparent;
+      border: 1px solid var(--borde);
+      color: var(--texto-suave);
+      font-family: Arial, sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 7px 20px;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn:hover {
+      background: var(--verde-claro);
+      border-color: var(--verde-medio);
+      color: var(--verde-oscuro);
+    }
+
+    .filter-btn.active {
+      background: var(--verde-medio);
+      border-color: var(--verde-medio);
+      color: #fff;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .gallery-item {
+      border-radius: 12px;
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 48px;
+      overflow: hidden;
+      border: 1px solid var(--borde);
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.2s;
+    }
+
+    .gallery-item:hover {
+      transform: scale(1.03);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(39, 80, 10, 0.55);
+      display: flex;
+      align-items: flex-end;
+      padding: 14px;
+      opacity: 0;
+      transition: opacity 0.2s;
+      border-radius: 12px;
+    }
+
+    .gallery-item:hover .overlay {
+      opacity: 1;
+    }
+
+    .overlay-text {
+      color: #fff;
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1.3;
+    }
+
+    @media (max-width: 600px) {
+      .section-header h2 { font-size: 28px; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      #portafolio, #galeria { padding: 50px 4% 40px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- SECCIÓN PORTAFOLIO -->
+<section id="portafolio">
+  <div class="section-header">
+    <span class="etiqueta">Nuestros productos</span>
+    <h2>Portafolio EcoSnack</h2>
+    <p>Snacks naturales y ecológicos elaborados con ingredientes peruanos de calidad.</p>
+  </div>
+
+  <div class="portfolio-grid">
+
+    <div class="portfolio-card">
+      <div class="card-visual" style="background:#EAF3DE">🌿</div>
+      <div class="card-body">
+        <span class="card-tag">Snack saludable</span>
+        <p class="card-title">Mix de frutos secos andinos</p>
+        <p class="card-desc">Blend natural de kiwicha, quinua tostada y frutos del bosque peruano.</p>
+      </div>
+    </div>
+
+    <div class="portfolio-card">
+      <div class="card-visual" style="background:#E1F5EE">🌽</div>
+      <div class="card-body">
+        <span class="card-tag">Sin gluten</span>
+        <p class="card-title">Chifles de maíz morado</p>
+        <p class="card-desc">Elaborados con maíz morado orgánico, sin conservantes ni colorantes.</p>
+      </div>
+    </div>
+
+    <div class="portfolio-card">
+      <div class="card-visual" style="background:#FAEEDA">🍫</div>
+      <div class="card-body">
+        <span class="card-tag">Ecológico</span>
+        <p class="card-title">Barra de cacao amazónico</p>
+        <p class="card-desc">Cacao 70% de origen peruano, endulzado con miel de abeja natural.</p>
+      </div>
+    </div>
+
+    <div class="portfolio-card">
+      <div class="card-visual" style="background:#EAF3DE">🥜</div>
+      <div class="card-body">
+        <span class="card-tag">Proteína vegetal</span>
+        <p class="card-title">Snack de habas andinas</p>
+        <p class="card-desc">Tostadas con sal de Maras, alto contenido en proteína vegetal.</p>
+      </div>
+    </div>
+
+    <div class="portfolio-card">
+      <div class="card-visual" style="background:#FAECE7">🍓</div>
+      <div class="card-body">
+        <span class="card-tag">Deshidratado</span>
+        <p class="card-title">Frutas deshidratadas mix</p>
+        <p class="card-desc">Mango, fresa y piña deshidratados sin azúcar añadida.</p>
+      </div>
+    </div>
+
+    <div class="portfolio-card">
+      <div class="card-visual" style="background:#E1F5EE">🌱</div>
+      <div class="card-body">
+        <span class="card-tag">Superalimento</span>
+        <p class="card-title">Galletas de quinua y chía</p>
+        <p class="card-desc">Horneadas con semillas de chía y quinua real de alta calidad.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- SECCIÓN GALERÍA -->
+<section id="galeria">
+  <div class="section-header">
+    <span class="etiqueta">Galería</span>
+    <h2>Imágenes de EcoSnack</h2>
+    <p>Conoce nuestros productos, eventos y el proceso de elaboración artesanal.</p>
+  </div>
+
+  <div class="filter-bar">
+    <button class="filter-btn active" data-cat="todos">Todos</button>
+    <button class="filter-btn" data-cat="productos">Productos</button>
+    <button class="filter-btn" data-cat="proceso">Proceso</button>
+    <button class="filter-btn" data-cat="eventos">Eventos</button>
+  </div>
+
+  <div class="gallery-grid" id="galleryGrid">
+
+    <div class="gallery-item" data-cat="productos" style="background:#EAF3DE">
+      🌿
+      <div class="overlay"><span class="overlay-text">Mix andino orgánico</span></div>
+    </div>
+
+    <div class="gallery-item" data-cat="proceso" style="background:#E1F5EE">
+      👩‍🍳
+      <div class="overlay"><span class="overlay-text">Elaboración artesanal</span></div>
+    </div>
+
+    <div class="gallery-item" data-cat="eventos" style="background:#FAEEDA">
+      🎪
+      <div class="overlay"><span class="overlay-text">Feria Orgánica Lima 2024</span></div>
+    </div>
+
+    <div class="gallery-item" data-cat="productos" style="background:#FAECE7">
+      🍫
+      <div class="overlay"><span class="overlay-text">Barra de cacao amazónico</span></div>
+    </div>
+
+    <div class="gallery-item" data-cat="proceso" style="background:#EAF3DE">
+      🏭
+      <div class="overlay"><span class="overlay-text">Planta de producción</span></div>
+    </div>
+
+    <div class="gallery-item" data-cat="eventos" style="background:#E1F5EE">
+      🌎
+      <div class="overlay"><span class="overlay-text">Expo Sostenible 2024</span></div>
+    </div>
+
+    <div class="gallery-item" data-cat="productos" style="background:#FAEEDA">
+      🥜
+      <div class="overlay"><span class="overlay-text">Habas andinas tostadas</span></div>
+    </div>
+
+    <div class="gallery-item" data-cat="proceso" style="background:#EAF3DE">
+      🌾
+      <div class="overlay"><span class="overlay-text">Selección de ingredientes</span></div>
+    </div>
+
+    <div class="gallery-item" data-cat="productos" style="background:#E1F5EE">
+      🍓
+      <div class="overlay"><span class="overlay-text">Frutas deshidratadas</span></div>
+    </div>
+
+  </div>
+</section>
+
+
+<script>
+  const btns = document.querySelectorAll('.filter-btn');
+  const items = document.querySelectorAll('.gallery-item');
+
+  btns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      btns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const cat = btn.dataset.cat;
+      items.forEach(item => {
+        if (cat === 'todos' || item.dataset.cat === cat) {
+          item.style.display = 'flex';
+        } else {
+          item.style.display = 'none';
+        }
+      });
+    });
+  });
+</script>
+
+</body>
+</html>

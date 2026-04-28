@@ -1,0 +1,50 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    text-align: center;
+}
+
+header {
+    background-color: #4f9553;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+.titulo {
+    margin: 20px;
+}
+
+.contenedor {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 columnas */
+    gap: 20px;
+    padding: 20px;
+}
+
+.tarjeta {
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0px 4px 8px rgba(0,0,0,0.2);
+    transition: transform 0.3s;
+}
+
+.tarjeta:hover {
+    transform: scale(1.05);
+}
+
+.tarjeta h2 {
+    margin-bottom: 10px;
+}
+
+.tarjeta p {
+    color: #555;
+}
+
+footer {
+    background-color: #4f9553;
+    color: white;
+    text-align: center;
+    padding: 10px;
+}
